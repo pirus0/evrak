@@ -1,7 +1,7 @@
 import { onSnapshot, type CollectionReference } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
-import { kAbonelik, kFatura, kGaranti } from '../firebase'
-import type { Abonelik, Fatura, Garanti } from '../tipler'
+import { kAbonelik, kFatura, kGaranti, kIz, kKartvizit } from '../firebase'
+import type { Abonelik, Fatura, Garanti, Iz, Kartvizit } from '../tipler'
 
 function useKoleksiyon<T>(k: CollectionReference) {
   const [v, setV] = useState<T[] | null>(null)
@@ -21,3 +21,5 @@ function useKoleksiyon<T>(k: CollectionReference) {
 export const useFaturalar = () => useKoleksiyon<Fatura>(kFatura)
 export const useGarantiler = () => useKoleksiyon<Garanti>(kGaranti)
 export const useAbonelikler = () => useKoleksiyon<Abonelik>(kAbonelik)
+export const useKartvizitler = () => useKoleksiyon<Kartvizit>(kKartvizit)
+export const useIzler = () => useKoleksiyon<Iz>(kIz)

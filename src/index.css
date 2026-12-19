@@ -97,15 +97,15 @@ input[type='date'] { appearance: none; -webkit-appearance: none; text-align: lef
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 -1px 0 var(--line);
 }
-.sekme-ic { position: relative; display: grid; grid-template-columns: repeat(3, 96px); gap: 8px; }
+.sekme-ic { position: relative; display: grid; grid-template-columns: repeat(5, 60px); gap: 8px; }
 .sekmeler button {
   position: relative; height: 48px; border-radius: 999px;
   display: flex; align-items: center; justify-content: center; color: var(--ink-faint); transition: color 240ms ease, transform 160ms;
 }
 .sekmeler button.secili { color: var(--ink); }
 .gosterge {
-  position: absolute; left: 0; top: 0; width: 96px; height: 48px; border-radius: 999px; background: var(--ink-5);
-  transform: translate3d(calc(var(--i) * 104px), 0, 0); transition: transform 340ms cubic-bezier(0.3, 0.9, 0.3, 1);
+  position: absolute; left: 0; top: 0; width: 60px; height: 48px; border-radius: 999px; background: var(--ink-5);
+  transform: translate3d(calc(var(--i) * 68px), 0, 0); transition: transform 340ms cubic-bezier(0.3, 0.9, 0.3, 1);
 }
 .fab {
   position: fixed; z-index: 6; right: max(16px, calc(50% - 224px + 16px));
@@ -244,6 +244,18 @@ input[type='date'] { appearance: none; -webkit-appearance: none; text-align: lef
 .kalem { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
 .kalem .tur { color: var(--ink-faint); display: flex; flex-shrink: 0; }
 .kalem .tutar { width: 110px; flex-shrink: 0; }
+.alt-yazi { font-size: 12.5px; font-weight: 400; color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arama { padding: 0 4px 6px; }
+.arama input { border-radius: 999px; background: var(--paper); border: 0; min-height: 44px; }
+.secenek.ikonlu button { min-width: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; }
+.hizli { margin-top: 8px; }
+.hizli .dugme { gap: 6px; }
+.tur-sec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.tur-sec button {
+  min-height: 76px; border-radius: 20px; background: var(--paper); box-shadow: 0 0 0 1px var(--line) inset;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-soft);
+}
+.tur-sec button.secili { background: var(--ink); color: var(--paper); box-shadow: none; }
 .dosya-ad { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-soft); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Belge gösterici */

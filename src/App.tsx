@@ -3,14 +3,18 @@ import { useEffect, useRef, useState } from 'react'
 import Abonelikler from './ekran/Abonelikler'
 import Faturalar from './ekran/Faturalar'
 import Garantiler from './ekran/Garantiler'
+import Izler from './ekran/Izler'
+import Kartvizitler from './ekran/Kartvizitler'
 import { auth } from './firebase'
 import Giris from './Giris'
-import { IAbonelik, IFatura, IGaranti } from './ikon'
+import { IAbonelik, IFatura, IGaranti, IKartvizit, IListe } from './ikon'
 
 const SEKMELER = [
   { id: 'fatura', ad: 'Fatura', ikon: IFatura },
   { id: 'garanti', ad: 'Garanti', ikon: IGaranti },
   { id: 'abonelik', ad: 'Abonelik', ikon: IAbonelik },
+  { id: 'kartvizit', ad: 'Kartvizit', ikon: IKartvizit },
+  { id: 'liste', ad: 'Kitap, dizi, film', ikon: IListe },
 ] as const
 type Sekme = (typeof SEKMELER)[number]['id']
 
@@ -72,6 +76,8 @@ export default function App() {
         {sekme === 'fatura' && <Faturalar />}
         {sekme === 'garanti' && <Garantiler />}
         {sekme === 'abonelik' && <Abonelikler />}
+        {sekme === 'kartvizit' && <Kartvizitler />}
+        {sekme === 'liste' && <Izler />}
       </main>
       <nav className="sekmeler">
         <div className="sekme-ic" style={{ '--i': SEKMELER.findIndex((s) => s.id === sekme) } as React.CSSProperties}>

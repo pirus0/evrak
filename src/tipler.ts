@@ -32,3 +32,25 @@ export interface Abonelik {
   baslangic: string // YYYY-MM-DD, yenileme günü buradan
   at: number
 }
+
+export interface Kartvizit {
+  id: string
+  ad: string
+  firma: string
+  telefon: string
+  eposta: string
+  not: string
+  on: DosyaBilgi | null
+  arka: DosyaBilgi | null
+  at: number
+}
+
+export type IzTur = 'kitap' | 'dizi' | 'film'
+export interface Iz {
+  id: string
+  ad: string
+  tur: IzTur
+  not: string
+  bitti: boolean
+  at: number
+}
