@@ -31,7 +31,7 @@ export default function Izler() {
         <button className="satir" onClick={() => setForm(x)}>
           <span className="tur"><I boyut={20} /></span>
           <span className="ad">
-            <span className="baslik">{x.ad}</span>
+            <span className="baslik">{x.ad || TURLER.find((t) => t.id === x.tur)!.ad}</span>
             {x.not && <small className="alt-yazi">{x.not}</small>}
           </span>
         </button>
@@ -115,7 +115,7 @@ function IzForm({ x, varsayilan, kapat }: { x: Iz | null; varsayilan: IzTur; kap
         ) : (
           <>
             {x && <button className="dugme sade yazi-tehlike" onClick={() => setSilOnay(true)}>Sil</button>}
-            <button className="dugme" disabled={!ad.trim()} onClick={kaydet}>Kaydet</button>
+            <button className="dugme" onClick={kaydet}>Kaydet</button>
           </>
         )}
       </div>

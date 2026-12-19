@@ -14,7 +14,7 @@ export default function Abonelikler() {
   const { liste, hata } = useAbonelikler()
   const [form, setForm] = useState<Abonelik | 'yeni' | null>(null)
   const sirali = useMemo(
-    () => (liste ?? []).map((a) => ({ a, sonraki: sonrakiYenileme(a) })).sort((x, y) => x.sonraki.localeCompare(y.sonraki)),
+    () => (liste ?? []).map((a) => ({ a, sonraki: sonrakiYenileme(a) })).sort((x, y) => (x.sonraki || '9').localeCompare(y.sonraki || '9')),
     [liste],
   )
   const aylik = (liste ?? []).reduce((t, a) => t + aylikKarsilik(a), 0)
@@ -38,14 +38,14 @@ export default function Abonelikler() {
             </div>
             <ul className="liste">
               {sirali.map(({ a, sonraki }) => {
-                const g = gunFarki(sonraki)
+                const g = sonraki ? gunFarki(sonraki) : null
                 return (
                   <li key={a.id}>
                     <button className="satir" onClick={() => setForm(a)}>
-                      <span className="ad"><span className="baslik">{a.ad}</span><span className="etiket-hap">{a.donem === 'yillik' ? 'Yıllık' : 'Aylık'}</span></span>
+                      <span className="ad"><span className="baslik">{a.ad || 'Abonelik'}</span><span className="etiket-hap">{a.donem === 'yillik' ? 'Yıllık' : 'Aylık'}</span></span>
                       <span className="yan">
-                        <b>{tl(a.tutar)}</b>
-                        <small className={g <= 3 ? 'yakin' : ''}>{g === 0 ? 'Bugün' : g === 1 ? 'Yarın' : kisa(sonraki)}</small>
+                        {a.tutar != null && <b>{tl(a.tutar)}</b>}
+                        {g != null && <small className={g <= 3 ? 'yakin' : ''}>{g === 0 ? 'Bugün' : g === 1 ? 'Yarın' : kisa(sonraki)}</small>}
                       </span>
                     </button>
                   </li>
@@ -69,10 +69,9 @@ function AbonelikForm({ a, kapat }: { a: Abonelik | null; kapat: () => void }) {
   const [baslangic, setBaslangic] = useState(a?.baslangic ?? bugun())
   const [silOnay, setSilOnay] = useState(false)
   const t = sayiOku(tutar)
-  const gecerli = ad.trim() && t != null && baslangic
 
   async function kaydet() {
-    const veri = { ad: ad.trim(), tutar: t!, donem, baslangic }
+    const veri = { ad: ad.trim(), tutar: t, donem, baslangic }
     if (a) await updateDoc(doc(kAbonelik, a.id), veri)
     else await addDoc(kAbonelik, { ...veri, at: Date.now() })
     kapan()
@@ -103,7 +102,7 @@ function AbonelikForm({ a, kapat }: { a: Abonelik | null; kapat: () => void }) {
         ) : (
           <>
             {a && <button className="dugme sade yazi-tehlike" onClick={() => setSilOnay(true)}>Sil</button>}
-            <button className="dugme" disabled={!gecerli} onClick={kaydet}>Kaydet</button>
+            <button className="dugme" onClick={kaydet}>Kaydet</button>
           </>
         )}
       </div>

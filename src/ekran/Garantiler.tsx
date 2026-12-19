@@ -24,20 +24,20 @@ export default function Garantiler() {
   const [form, setForm] = useState<Garanti | 'yeni' | null>(null)
   const [eski, setEski] = useState(false)
   const sirali = useMemo(
-    () => (liste ?? []).map((g) => ({ g, bitis: garantiBitis(g) })).sort((a, b) => a.bitis.localeCompare(b.bitis)),
+    () => (liste ?? []).map((g) => ({ g, bitis: garantiBitis(g) })).sort((a, b) => (a.bitis || '9').localeCompare(b.bitis || '9')),
     [liste],
   )
   const bugunIso = bugun()
-  const suren = sirali.filter((x) => x.bitis >= bugunIso)
-  const biten = sirali.filter((x) => x.bitis < bugunIso)
+  const suren = sirali.filter((x) => !x.bitis || x.bitis >= bugunIso)
+  const biten = sirali.filter((x) => x.bitis && x.bitis < bugunIso)
 
   const satir = ({ g, bitis }: (typeof sirali)[number]) => {
-    const k = kalan(bitis)
+    const k = bitis ? kalan(bitis) : null
     return (
       <li key={g.id}>
         <button className="satir" onClick={() => setForm(g)}>
-          <span className="ad"><span className="baslik">{g.ad}</span></span>
-          <span className="yan"><b className={k.sinif}>{k.metin}</b><small>{uzun(bitis)}</small></span>
+          <span className="ad"><span className="baslik">{g.ad || 'Garanti'}</span></span>
+          {k && <span className="yan"><b className={k.sinif}>{k.metin}</b><small>{uzun(bitis)}</small></span>}
         </button>
       </li>
     )
@@ -72,7 +72,7 @@ function GarantiForm({ g, kapat }: { g: Garanti | null; kapat: () => void }) {
   const { cikiyor, kapan } = useKapanis(kapat)
   const [ad, setAd] = useState(g?.ad ?? '')
   const [alis, setAlis] = useState(g?.alis ?? bugun())
-  const [sure, setSure] = useState(String(g?.sure ?? 2))
+  const [sure, setSure] = useState(g ? (g.sure == null ? '' : String(g.sure)) : '2')
   const [birim, setBirim] = useState<Garanti['birim']>(g?.birim ?? 'yil')
   const [yeniDosya, setYeniDosya] = useState<File | null>(null)
   const [dosyaSil, setDosyaSil] = useState(false)
@@ -82,7 +82,6 @@ function GarantiForm({ g, kapat }: { g: Garanti | null; kapat: () => void }) {
   const [hata, setHata] = useState<string | null>(null)
   const sec = useRef<HTMLInputElement>(null)
   const sureN = Math.floor(Number(sure))
-  const gecerli = ad.trim() && alis && sureN > 0
   const mevcut = g?.dosya && !dosyaSil ? g.dosya : null
 
   async function kaydet() {
@@ -93,7 +92,7 @@ function GarantiForm({ g, kapat }: { g: Garanti | null; kapat: () => void }) {
       const b = writeBatch(db)
       if (g?.dosya && (dosyaSil || yeniDosya)) dosyaSilBatch(b, g.dosya)
       if (yeniDosya) dosya = await dosyaKaydet(yeniDosya)
-      const veri = { ad: ad.trim(), alis, sure: sureN, birim, dosya }
+      const veri = { ad: ad.trim(), alis, sure: sureN > 0 ? sureN : null, birim, dosya }
       if (g) await updateDoc(doc(kGaranti, g.id), veri)
       else await addDoc(kGaranti, { ...veri, at: Date.now() })
       await b.commit()
@@ -156,7 +155,7 @@ function GarantiForm({ g, kapat }: { g: Garanti | null; kapat: () => void }) {
         ) : (
           <>
             {g && <button className="dugme sade yazi-tehlike" onClick={() => setSilOnay(true)}>Sil</button>}
-            <button className="dugme" disabled={!gecerli || is} onClick={kaydet}>{is ? 'Kaydediliyor' : 'Kaydet'}</button>
+            <button className="dugme" disabled={is} onClick={kaydet}>{is ? 'Kaydediliyor' : 'Kaydet'}</button>
           </>
         )}
       </div>

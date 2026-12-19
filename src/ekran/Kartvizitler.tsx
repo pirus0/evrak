@@ -41,7 +41,7 @@ export default function Kartvizitler() {
               <li key={k.id}>
                 <button className="satir" onClick={() => setForm(k)}>
                   <span className="ad">
-                    <span className="baslik">{k.ad || k.firma}</span>
+                    <span className="baslik">{k.ad || k.firma || k.telefon || k.eposta || 'Kartvizit'}</span>
                     {k.ad && k.firma && <small className="alt-yazi">{k.firma}</small>}
                   </span>
                   {k.telefon && <span className="yan"><small>{k.telefon}</small></span>}
@@ -99,7 +99,6 @@ function KartvizitForm({ k, kapat }: { k: Kartvizit | null; kapat: () => void })
   const [silOnay, setSilOnay] = useState(false)
   const [is, setIs] = useState(false)
   const [hata, setHata] = useState<string | null>(null)
-  const gecerli = ad.trim() || firma.trim() || on.yeni || (on.mevcut && !on.sil)
 
   async function yuzKaydet(y: Yuz, b: ReturnType<typeof writeBatch>) {
     if (y.mevcut && (y.sil || y.yeni)) dosyaSilBatch(b, y.mevcut)
@@ -160,7 +159,7 @@ function KartvizitForm({ k, kapat }: { k: Kartvizit | null; kapat: () => void })
         ) : (
           <>
             {k && <button className="dugme sade yazi-tehlike" onClick={() => setSilOnay(true)}>Sil</button>}
-            <button className="dugme" disabled={!gecerli || is} onClick={kaydet}>{is ? 'Kaydediliyor' : 'Kaydet'}</button>
+            <button className="dugme" disabled={is} onClick={kaydet}>{is ? 'Kaydediliyor' : 'Kaydet'}</button>
           </>
         )}
       </div>

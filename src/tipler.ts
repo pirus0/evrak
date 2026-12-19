@@ -17,8 +17,8 @@ export interface Fatura {
 export interface Garanti {
   id: string
   ad: string
-  alis: string // YYYY-MM-DD
-  sure: number
+  alis: string // YYYY-MM-DD, boş olabilir
+  sure: number | null
   birim: 'ay' | 'yil'
   dosya: DosyaBilgi | null
   at: number
@@ -27,9 +27,9 @@ export interface Garanti {
 export interface Abonelik {
   id: string
   ad: string
-  tutar: number
+  tutar: number | null
   donem: 'aylik' | 'yillik'
-  baslangic: string // YYYY-MM-DD, yenileme günü buradan
+  baslangic: string // YYYY-MM-DD, yenileme günü buradan; boş olabilir
   at: number
 }
 

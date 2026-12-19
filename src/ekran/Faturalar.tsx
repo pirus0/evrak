@@ -163,7 +163,7 @@ function YeniFatura({ dosyalar, ay, kapat }: { dosyalar: File[]; ay: string; kap
       for (let i = 0; i < dosyalar.length; i++) {
         setIs(`${i + 1} / ${dosyalar.length}`)
         const dosya = await dosyaKaydet(dosyalar[i])
-        await addDoc(kFatura, { ad: adlar[i].trim() || 'Fatura', tarih, tutar: sayiOku(tutarlar[i]), dosya, at: Date.now() })
+        await addDoc(kFatura, { ad: adlar[i].trim() || 'Fatura', tarih: tarih || bugun(), tutar: sayiOku(tutarlar[i]), dosya, at: Date.now() })
       }
       kapan()
     } catch (e) {
@@ -185,7 +185,7 @@ function YeniFatura({ dosyalar, ay, kapat }: { dosyalar: File[]; ay: string; kap
       ))}
       {hata && <p className="hata">{hata}</p>}
       <div className="pencere-alt">
-        <button className="dugme" disabled={!!is || !tarih} onClick={kaydet}>{is ?? 'Kaydet'}</button>
+        <button className="dugme" disabled={!!is} onClick={kaydet}>{is ?? 'Kaydet'}</button>
       </div>
     </Pencere>
   )
@@ -200,7 +200,7 @@ function FaturaDuzenle({ f, kapat }: { f: Fatura; kapat: () => void }) {
   const [silOnay, setSilOnay] = useState(false)
 
   async function kaydet() {
-    await updateDoc(doc(kFatura, f.id), { ad: ad.trim() || 'Fatura', tarih, tutar: sayiOku(tutar) })
+    await updateDoc(doc(kFatura, f.id), { ad: ad.trim() || 'Fatura', tarih: tarih || bugun(), tutar: sayiOku(tutar) })
     kapan()
   }
   async function sil() {
@@ -226,7 +226,7 @@ function FaturaDuzenle({ f, kapat }: { f: Fatura; kapat: () => void }) {
           <>
             <button className="dugme sade yazi-tehlike" onClick={() => setSilOnay(true)}>Sil</button>
             <button className="dugme ikincil" onClick={() => setGoster(true)}>Görüntüle</button>
-            <button className="dugme" disabled={!tarih} onClick={kaydet}>Kaydet</button>
+            <button className="dugme" onClick={kaydet}>Kaydet</button>
           </>
         )}
       </div>
